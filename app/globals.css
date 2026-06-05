@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-display: var(--font-space-grotesk), 'Geist', sans-serif;
+
+  /* Vercel blue */
+  --color-blue: #0070f3;
+  --color-blue-hover: #3291ff;
+  --color-blue-pressed: #0761d1;
+
+  /* Grayscale system */
+  --color-ink: #000000;
+  --color-surface: #0a0a0a;
+  --color-elevated: #171717;
+  --color-border: #262626;
+  --color-tertiary: #525252;
+  --color-secondary: #a1a1a1;
+  --color-primary: #fafafa;
+
+  --color-background: #000000;
+  --color-foreground: #fafafa;
+}
+
+html {
+  background-color: #000000;
+}
+
+body {
+  background-color: #000000;
+  color: #fafafa;
+  /* hide system cursor on devices that support custom cursor */
+}
+
+@media (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+* {
+  border-color: #262626;
+}
+
+::selection {
+  background-color: #0070f3;
+  color: #fafafa;
+}
+
+/* Film grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  opacity: 0.03;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: grain 0.6s steps(2) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -4%); }
+  75% { transform: translate(-2%, 3%); }
+  100% { transform: translate(3%, -2%); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+@layer utilities {
+  .glow-blue {
+    box-shadow: 0 0 30px rgba(0, 112, 243, 0.35);
+  }
+  .text-shadow-blue {
+    text-shadow: 0 0 20px rgba(0, 112, 243, 0.5);
+  }
+  /* splash ENTER button — faint blue glow beneath on hover/focus */
+  .enter-cta:hover,
+  .enter-cta:focus-visible {
+    box-shadow: 0 8px 24px -6px rgba(0, 112, 243, 0.45);
+  }
+}
